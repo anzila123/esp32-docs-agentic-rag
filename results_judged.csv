@@ -1,0 +1,1225 @@
+id,type,question,expected,ref,b_top3,b_answer,b_refused,b_calls,b_context,a_top3,a_answer,a_refused,a_calls,a_context,a_route,a_rewrites,a_queries,a_trace,b_faithful,b_correct,b_judge_note,a_faithful,a_correct,a_judge_note
+D1,direct,"Which UART and pins does the MicroPython REPL use on the ESP32, and at what baud rate?",['esp32_quickref.md'],"UART0, GPIO1 = TX and GPIO3 = RX, at 115200 baud.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']","The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at a baud rate of 115200 [1].",False,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > UART (serial bus))
+[Quick reference for the ESP32 > UART (serial bus)]
+See `machine.UART <machine.UART>`. :
+
+    from machine import UART
+
+    uart1 = UART(1, baudrate=9600, tx=33, rx=32)
+    uart1.write('hello')  # write 5 bytes
+    uart1.read(5)         # read up to 5 bytes
+
+The ESP32 has three hardware UARTs: UART0, UART1 and UART2. They each have default GPIO assigned to them, however depending on your ESP32 variant and board, these pins may conflict with embedded flash, onboard PSRAM or peripherals.
+
+Any GPIO can be used for hardware UARTs using the GPIO matrix, except for input-only pins 34-39 that can be used as `rx`. To avoid conflicts simply provide `tx` and `rx` pins when constructing. The default pins listed below.
+
+| \\  | UART0 | UART1 | UART2 |
+|-----|-------|-------|-------|
+| tx  | 1     | 10    | 17    |
+| rx  | 3     | 9     | 16    |
+
+On ESP32 with SPIRAM, the default pins for UART1 are `tx=5` and `rx=4` to avoid possible conflicts with the SPIRAM pins.
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > WebREPL (web browser interactive prompt))
+[Quick reference for the ESP32 > WebREPL (web browser interactive prompt)]
+aces, which can be STA or AP. This allows you to connect to the ESP32 via a router (the STA interface) or directly when connected to its access point.
+
+In addition to terminal/command prompt access, WebREPL also has provision for file transfer (both upload and download). The web client has buttons for the corresponding functions, or you can use the command-line client `webrepl_cli.py` from the repository above.
+
+See the MicroPython forum for other community-supported alternatives to transfer files to an ESP32 board.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > WebREPL (web browser interactive prompt))
+[Quick reference for the ESP32 > WebREPL (web browser interactive prompt)]
+WebREPL (REPL over WebSockets, accessible via a web browser) is an experimental feature available in ESP32 port. Download web client from <https://github.com/micropython/webrepl> (hosted version available at <http://micropython.org/webrepl>), and configure it by executing:
+
+    import webrepl_setup
+
+and following on-screen instructions. After reboot, it will be available for connection. If you disabled automatic start-up on boot, you may run configured daemon on demand using:
+
+    import webrepl
+    webrepl.start()
+
+    # or, start with a specific password
+    webrepl.start(password='mypass')
+
+The WebREPL daemon listens on all active interfaces, which can be STA or AP. This allows you to connect to the ESP32 via a router (the STA interface) or directly when connected to its access point.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']","The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200 [1].",False,3,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32",retrieve,0,"['Which UART and pins does the MicroPython REPL use on the ESP32, and at what baud rate?']","['ROUTE -> retrieve (technical question about UART and pins)', ""RETRIEVE 'Which UART and pins does the MicroPython REPL use on the ESP32, and at what baud rate?' -> esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:UART (serial bus), esp32_quickref.md:Memory Management, esp32_quickref.md:Hardware SPI bus"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> answered, citing [1]']",True,True,The system answer contains all key facts from the reference without contradictions.,True,True,The system answer contains all key facts from the reference without contradictions.
+D2,direct,Which ESP32 GPIO pins are input-only and have no internal pull-up resistors?,['esp32_quickref.md'],Pins 34-39.,"['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",Pins 34-39 are input only and do not have internal pull-up resistors [1][2].,False,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+es
+- Pins 34-39 are input only, and also do not have internal pull-up resistors
+- See `Deep_sleep_Mode` for a discussion of pin behaviour during sleep
+
+There's a higher-level abstraction `machine.Signal <machine.Signal>` which can be used to invert a pin. Useful for illuminating active-low LEDs using `on()` or `value(1)`.
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+5mA / 130 ohm
+> - `Pin.DRIVE_1`: 10mA / 60 ohm
+> - `Pin.DRIVE_2`: 20mA / 30 ohm (default strength if not configured)
+> - `Pin.DRIVE_3`: 40mA / 15 ohm
+
+The `hold=` keyword argument to `Pin()` and `Pin.init()` will enable the ESP32 ""pad hold"" feature. When set to `True`, the pin configuration (direction, pull resistors and output value) will be held and any further changes (including changing the output level) will not be applied. Setting `hold=False` will immediately apply any outstanding pin configuration changes and release the pin. Using `hold=True` while a pin is already held will apply any configuration changes and then immediately reapply the hold.
+
+Notes:
+
+- Pins 1 and 3 are REPL UART TX and RX respectively
+- Pins 6, 7, 8, 11, 16, and 17 are used for connecting the embedded flash, and are not recommended for other uses
+- Pins 34-39 are input only, and also do not have internal pull-up resistors
+- See `Deep_sleep_Mode` for a discussion of pin behaviour during sleep
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+Use the `machine.Pin <machine.Pin>` class:
+
+    from machine import Pin
+
+    p0 = Pin(0, Pin.OUT)    # create output pin on GPIO0
+    p0.on()                 # set pin to ""on"" (high) level
+    p0.off()                # set pin to ""off"" (low) level
+    p0.value(1)             # set pin to on/high
+
+    p2 = Pin(2, Pin.IN)     # create input pin on GPIO2
+    print(p2.value())       # get value, 0 or 1
+
+    p4 = Pin(4, Pin.IN, Pin.PULL_UP) # enable internal pull-up resistor
+    p5 = Pin(5, Pin.OUT, value=1) # set pin high on creation
+    p6 = Pin(6, Pin.OUT, drive=Pin.DRIVE_3) # set maximum drive strength
+
+Available Pins are from the following ranges (inclusive): 0-19, 21-23, 25-27, 32-39. These correspond to the actual GPIO pin numbers of ESP32 chip. Note that many end-user boards use their own adhoc pin numbering (marked e.g. D0, D1, ...). For mapping between board logical pins and physical chip pins consult your board documentation.
+
+[4] (source: machine_Pin.md | class Pin -- control I/O pins > Constants > Pin.IN Pin.OUT Pin.OPEN_DRAIN Pin.ALT Pin.ALT_OPEN_DRAIN Pin.ANALOG | Pin.PULL_UP Pin.PULL_DOWN)
+[class Pin -- control I/O pins > Constants > Pin.IN Pin.OUT Pin.OPEN_DRAIN Pin.ALT Pin.ALT_OPEN_DRAIN Pin.ANALOG | Pin.PULL_UP Pin.PULL_DOWN]
+Selects the pin mode.
+
+Pin.PULL_UP Pin.PULL_DOWN:
+Selects whether there is a pull up/down resistor. Use the value `None` for no pull.
+
+Some ports have a different constants set that can be used to select hardware-specific behaviour:
+
+- The esp8266 port does not have pull-down resistors on GPIO pins, hence `Pin.PULL_DOWN` is not supported.
+- The mimxrt port has several extra constants to enable different pull modes: `Pin.PULL_UP_22K` enables a 22KΩ pull-up on the pin, `Pin.PULL_UP_47K` enables a 47KΩ pull-up on the pin, and `Pin.PULL_HOLD` that puts the pin into high-impedance mode. The `Pin.PULL_UP` and `Pin.PULL_DOWN` constants will use a 100KΩ internal resistor.","['esp32_quickref.md', 'machine_Pin.md', 'esp32_quickref.md']",Pins 34-39 are input only and do not have internal pull-up resistors [1][2].,False,3,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+es
+- Pins 34-39 are input only, and also do not have internal pull-up resistors
+- See `Deep_sleep_Mode` for a discussion of pin behaviour during sleep
+
+There's a higher-level abstraction `machine.Signal <machine.Signal>` which can be used to invert a pin. Useful for illuminating active-low LEDs using `on()` or `value(1)`.
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+5mA / 130 ohm
+> - `Pin.DRIVE_1`: 10mA / 60 ohm
+> - `Pin.DRIVE_2`: 20mA / 30 ohm (default strength if not configured)
+> - `Pin.DRIVE_3`: 40mA / 15 ohm
+
+The `hold=` keyword argument to `Pin()` and `Pin.init()` will enable the ESP32 ""pad hold"" feature. When set to `True`, the pin configuration (direction, pull resistors and output value) will be held and any further changes (including changing the output level) will not be applied. Setting `hold=False` will immediately apply any outstanding pin configuration changes and release the pin. Using `hold=True` while a pin is already held will apply any configuration changes and then immediately reapply the hold.
+
+Notes:
+
+- Pins 1 and 3 are REPL UART TX and RX respectively
+- Pins 6, 7, 8, 11, 16, and 17 are used for connecting the embedded flash, and are not recommended for other uses
+- Pins 34-39 are input only, and also do not have internal pull-up resistors
+- See `Deep_sleep_Mode` for a discussion of pin behaviour during sleep",retrieve,0,['Which ESP32 GPIO pins are input-only and have no internal pull-up resistors?'],"['ROUTE -> retrieve (technical question about GPIO pins)', ""RETRIEVE 'Which ESP32 GPIO pins are input-only and have no internal pull-up resistors?' -> esp32_quickref.md:Pins and GPIO, machine_Pin.md:Pin.IN Pin.OUT Pin.OPEN_DRAIN , esp32_quickref.md:Pins and GPIO, esp32_quickref.md:WDT (Watchdog timer) | Deep-sl"", 'GRADE -> 2/4 relevant [1, 3]', 'GENERATE -> answered, citing [1, 2]']",True,True,The system answer accurately reflects the key facts from the reference without contradictions.,True,True,The system answer accurately reflects the key facts from the reference without any contradictions.
+D3,direct,What is the default pin drive strength on the ESP32 and its safe maximum current?,['esp32_quickref.md'],Pin.DRIVE_2: 20 mA / about 30 ohm.,"['esp32_quickref.md', 'esp32_quickref.md', 'machine_Pin.md']","The default pin drive strength on the ESP32 is `Pin.DRIVE_2`, which corresponds to a safe maximum current of 20mA [1][2].",False,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+eir own adhoc pin numbering (marked e.g. D0, D1, ...). For mapping between board logical pins and physical chip pins consult your board documentation.
+
+Four drive strengths are supported, using the `drive` keyword argument to the `Pin()` constructor or `Pin.init()` method, with different corresponding safe maximum source/sink currents and approximate internal driver resistances:
+
+> - `Pin.DRIVE_0`: 5mA / 130 ohm
+> - `Pin.DRIVE_1`: 10mA / 60 ohm
+> - `Pin.DRIVE_2`: 20mA / 30 ohm (default strength if not configured)
+> - `Pin.DRIVE_3`: 40mA / 15 ohm
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+5mA / 130 ohm
+> - `Pin.DRIVE_1`: 10mA / 60 ohm
+> - `Pin.DRIVE_2`: 20mA / 30 ohm (default strength if not configured)
+> - `Pin.DRIVE_3`: 40mA / 15 ohm
+
+The `hold=` keyword argument to `Pin()` and `Pin.init()` will enable the ESP32 ""pad hold"" feature. When set to `True`, the pin configuration (direction, pull resistors and output value) will be held and any further changes (including changing the output level) will not be applied. Setting `hold=False` will immediately apply any outstanding pin configuration changes and release the pin. Using `hold=True` while a pin is already held will apply any configuration changes and then immediately reapply the hold.
+
+Notes:
+
+- Pins 1 and 3 are REPL UART TX and RX respectively
+- Pins 6, 7, 8, 11, 16, and 17 are used for connecting the embedded flash, and are not recommended for other uses
+- Pins 34-39 are input only, and also do not have internal pull-up resistors
+- See `Deep_sleep_Mode` for a discussion of pin behaviour during sleep
+
+[3] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.drive(\[drive\]) | Pin.toggle())
+[class Pin -- control I/O pins > Methods > Pin.drive(\[drive\]) | Pin.toggle()]
+Get or set the pin drive strength. See the constructor documentation for details of the `drive` argument.
+
+Availability: cc3200, psoc-edge ports.
+
+Pin.toggle():
+Toggle output pin from ""0"" to ""1"" or vice-versa.
+
+Availability: cc3200, esp32, esp8266, mimxrt, psoc-edge, rp2, samd ports.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+Use the `machine.Pin <machine.Pin>` class:
+
+    from machine import Pin
+
+    p0 = Pin(0, Pin.OUT)    # create output pin on GPIO0
+    p0.on()                 # set pin to ""on"" (high) level
+    p0.off()                # set pin to ""off"" (low) level
+    p0.value(1)             # set pin to on/high
+
+    p2 = Pin(2, Pin.IN)     # create input pin on GPIO2
+    print(p2.value())       # get value, 0 or 1
+
+    p4 = Pin(4, Pin.IN, Pin.PULL_UP) # enable internal pull-up resistor
+    p5 = Pin(5, Pin.OUT, value=1) # set pin high on creation
+    p6 = Pin(6, Pin.OUT, drive=Pin.DRIVE_3) # set maximum drive strength
+
+Available Pins are from the following ranges (inclusive): 0-19, 21-23, 25-27, 32-39. These correspond to the actual GPIO pin numbers of ESP32 chip. Note that many end-user boards use their own adhoc pin numbering (marked e.g. D0, D1, ...). For mapping between board logical pins and physical chip pins consult your board documentation.","['esp32_quickref.md', 'esp32_quickref.md', 'machine_Pin.md']","The default pin drive strength on the ESP32 is `Pin.DRIVE_2`, which has a safe maximum current of 20mA [1].",False,3,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+eir own adhoc pin numbering (marked e.g. D0, D1, ...). For mapping between board logical pins and physical chip pins consult your board documentation.
+
+Four drive strengths are supported, using the `drive` keyword argument to the `Pin()` constructor or `Pin.init()` method, with different corresponding safe maximum source/sink currents and approximate internal driver resistances:
+
+> - `Pin.DRIVE_0`: 5mA / 130 ohm
+> - `Pin.DRIVE_1`: 10mA / 60 ohm
+> - `Pin.DRIVE_2`: 20mA / 30 ohm (default strength if not configured)
+> - `Pin.DRIVE_3`: 40mA / 15 ohm",retrieve,0,['What is the default pin drive strength on the ESP32 and its safe maximum current?'],"['ROUTE -> retrieve (technical question about ESP32 specifications)', ""RETRIEVE 'What is the default pin drive strength on the ESP32 and its safe maximum current?' -> esp32_quickref.md:Pins and GPIO, esp32_quickref.md:Pins and GPIO, machine_Pin.md:Pin.drive(\\[drive\\]) | Pin.tog, esp32_quickref.md:Hardware SPI bus"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> answered, citing [1]']",True,True,The system answer contains the key facts from the reference without contradictions.,True,True,The system answer accurately reflects the key facts from the reference without contradictions.
+D4,direct,Which range of addresses does I2C.scan() check?,['machine_I2C.md'],0x08 to 0x77 inclusive; returns those that respond.,"['machine_I2C.md', 'machine_I2C.md', 'machine_I2C.md']",I2C.scan() checks all I2C addresses between 0x08 and 0x77 inclusive [1].,False,1,"[1] (source: machine_I2C.md | class I2C -- a two-wire serial protocol > General Methods > I2C.deinit() | I2C.scan())
+[class I2C -- a two-wire serial protocol > General Methods > I2C.deinit() | I2C.scan()]
+Turn off the I2C bus.
+
+I2C.scan():
+Scan all I2C addresses between 0x08 and 0x77 inclusive and return a list of those that respond. A device responds if it pulls the SDA line low after its address (including a write bit) is sent on the bus.
+
+[2] (source: machine_I2C.md | class I2C -- a two-wire serial protocol > Memory operations)
+[class I2C -- a two-wire serial protocol > Memory operations]
+Some I2C devices act as a memory device (or set of registers) that can be read from and written to. In this case there are two addresses associated with an I2C transaction: the peripheral address and the memory address. The following methods are convenience functions to communicate with such devices.
+
+[3] (source: machine_I2C.md | class I2C -- a two-wire serial protocol)
+[class I2C -- a two-wire serial protocol]
+ide](https://learn.adafruit.com/working-with-i2c-devices/pull-up-resistors) by Adafruit about I2C wiring.
+
+Example usage:
+
+    from machine import I2C
+
+    i2c = I2C(freq=400000)          # create I2C peripheral at frequency of 400kHz
+                                    # depending on the port, extra parameters may be required
+                                    # to select the peripheral and/or pins to use
+
+    i2c.scan()                      # scan for peripherals, returning a list of 7-bit addresses
+
+    i2c.writeto(42, b'123')         # write 3 bytes to peripheral with 7-bit address 42
+    i2c.readfrom(42, 4)             # read 4 bytes from peripheral with 7-bit address 42
+
+[4] (source: machine_I2C.md | class I2C -- a two-wire serial protocol > Standard bus operations)
+[class I2C -- a two-wire serial protocol > Standard bus operations]
+The following methods implement the standard I2C controller read and write operations that target a given peripheral device.","['machine_I2C.md', 'machine_I2C.md', 'esp32_quickref.md']",I2C.scan() checks all I2C addresses between 0x08 and 0x77 inclusive [1].,False,3,"[1] (source: machine_I2C.md | class I2C -- a two-wire serial protocol > General Methods > I2C.deinit() | I2C.scan())
+[class I2C -- a two-wire serial protocol > General Methods > I2C.deinit() | I2C.scan()]
+Turn off the I2C bus.
+
+I2C.scan():
+Scan all I2C addresses between 0x08 and 0x77 inclusive and return a list of those that respond. A device responds if it pulls the SDA line low after its address (including a write bit) is sent on the bus.",retrieve,0,['Which range of addresses does I2C.scan() check?'],"['ROUTE -> retrieve (technical question about I2C function)', ""RETRIEVE 'Which range of addresses does I2C.scan() check?' -> machine_I2C.md:I2C.deinit() | I2C.scan(), machine_I2C.md:class I2C -- a two-wire serial, esp32_quickref.md:Software I2C bus, machine_I2C.md:class I2C -- a two-wire serial"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> answered, citing [1]']",True,True,The system answer accurately reflects the range of addresses checked by I2C.scan() as stated in the reference.,True,True,The system answer accurately reflects the range of addresses specified in the reference without any contradictions.
+D5,direct,Can I call UART.init() again after calling UART.deinit()?,['machine_UART.md'],No. After deinit() init() cannot be called; a new UART instance must be created.,"['machine_UART.md', 'machine_UART.md', 'machine_UART.md']","No, you cannot call `init()` on the object after `deinit()`. A new instance needs to be created in that case [1].",False,1,"[1] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.deinit() | UART.any())
+[class UART -- duplex serial communication bus > Methods > UART.deinit() | UART.any()]
+Turn off the UART bus.
+
+**Note:** You will not be able to call `init()` on the object after `deinit()`. A new instance needs to be created in that case.
+
+UART.any():
+Returns an integer counting the number of characters that can be read without blocking. It will return 0 if there are no characters available and a positive number if there are characters. The method may return 1 even if there is more than one character available for reading.
+
+For more sophisticated querying of available characters use select.poll:
+
+    poll = select.poll()
+    poll.register(uart, select.POLLIN)
+    poll.poll(timeout)
+
+[2] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...))
+[class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...)]
+TS input pin signals that the receiver is running low on buffer space.
+>   > - `UART.RTS | UART.CTS` will enable both, for full hardware flow control.
+
+On the WiPy only the following keyword-only parameter is supported:
+
+> - *pins* is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be None if one wants the UART to operate with limited functionality. If the RTS pin is given the RX pin must be given as well. The same applies to CTS. When no pins are given, then the default set of TX and RX pins is taken, and hardware flow control will be disabled. If *pins* is `None`, no pin assignment will be made.
+
+**Note:** It is possible to call `init()` multiple times on the same object in order to reconfigure UART on the fly. That allows using single UART peripheral to serve different devices attached to different GPIO pins. Only one device can be served at a time in that case. Also do not call `deinit()` as it will prevent calling `init()` again.
+
+[3] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...))
+[class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...)]
+ine (idle state of TX line now logic low).
+>   > - `UART.INV_RX` will invert RX line (idle state of RX line now logic low).
+>   > - `UART.INV_TX | UART.INV_RX` will invert both lines (idle state at logic low).
+>
+> - *flow* specifies which hardware flow control signals to use. The value is a bitmask.
+>
+>   > - `0` will ignore hardware flow control signals.
+>   > - `UART.RTS` will enable receive flow control by using the RTS output pin to signal if the receive FIFO has sufficient space to accept more data.
+>   > - `UART.CTS` will enable transmit flow control by pausing transmission when the CTS input pin signals that the receiver is running low on buffer space.
+>   > - `UART.RTS | UART.CTS` will enable both, for full hardware flow control.
+
+[4] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...))
+[class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...)]
+, `None`, 0 (even) or 1 (odd).
+> - *stop* is the number of stop bits, 1 or 2.
+
+Additional keyword-only parameters that may be supported by a port are:
+
+> - *tx* specifies the TX pin to use.
+>
+> - *rx* specifies the RX pin to use.
+>
+> - *rts* specifies the RTS (output) pin to use for hardware receive flow control.
+>
+> - *cts* specifies the CTS (input) pin to use for hardware transmit flow control.
+>
+> - *txbuf* specifies the length in characters of the TX buffer.
+>
+> - *rxbuf* specifies the length in characters of the RX buffer.
+>
+> - *timeout* specifies the time to wait for the first character (in ms).
+>
+> - *timeout_char* specifies the time to wait between characters (in ms).
+>
+> - *invert* specifies which lines to invert.
+>
+>   > - `0` will not invert lines (idle state of both lines is logic high).
+>   > - `UART.INV_TX` will invert TX line (idle state of TX line now logic low).
+>   > - `UART.INV_RX` will invert RX line (idle state of RX line now logic low).
+>   > - `UART.INV_TX | UAR","['machine_UART.md', 'machine_UART.md', 'machine_UART.md']",I could not find the answer to this in the provided documents.,True,3,"[1] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...))
+[class UART -- duplex serial communication bus > Methods > UART.init(baudrate=9600, bits=8, parity=None, stop=1, \*, ...)]
+TS input pin signals that the receiver is running low on buffer space.
+>   > - `UART.RTS | UART.CTS` will enable both, for full hardware flow control.
+
+On the WiPy only the following keyword-only parameter is supported:
+
+> - *pins* is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be None if one wants the UART to operate with limited functionality. If the RTS pin is given the RX pin must be given as well. The same applies to CTS. When no pins are given, then the default set of TX and RX pins is taken, and hardware flow control will be disabled. If *pins* is `None`, no pin assignment will be made.
+
+**Note:** It is possible to call `init()` multiple times on the same object in order to reconfigure UART on the fly. That allows using single UART peripheral to serve different devices attached to different GPIO pins. Only one device can be served at a time in that case. Also do not call `deinit()` as it will prevent calling `init()` again.",retrieve,0,['Can I call UART.init() again after calling UART.deinit()?'],"['ROUTE -> retrieve (Technical question about UART functionality)', ""RETRIEVE 'Can I call UART.init() again after calling UART.deinit()?' -> machine_UART.md:UART.deinit() | UART.any(), machine_UART.md:UART.init(baudrate=9600, bits=, machine_UART.md:class UART -- duplex serial co, machine_UART.md:UART.irq(handler=None, trigger"", 'GRADE -> 1/4 relevant [2]', 'GENERATE -> refused (passages do not support an answer)']",True,True,The system answer accurately reflects the key facts from the reference without contradictions.,,False,refused
+D6,direct,What id does a virtual timer have in MicroPython?,['machine_Timer.md'],-1 (the default id on ports that support virtual timers).,"['machine_Timer.md', 'machine_Timer.md', 'isr_rules.md']",A virtual timer has an `id` of `-1` in MicroPython [1].,False,1,"[1] (source: machine_Timer.md | class Timer -- control hardware timers > Timer Types)
+[class Timer -- control hardware timers > Timer Types]
+There are two types of Timer in MicroPython, but not all ports support both:
+
+- Virtual timers. These are managed in software, and are generally more flexible. Multiple virtual timers can be constructed and active at once. The `id` of a virtual timer is `-1`.
+- Hardware timers. Hardware timers have integer `id` values starting at `0`. The number of available `id` values is determined by the hardware. Hardware timers may be more accurate for very fine sub-millisecond timing (especially when `hard=True` is supported and set, see `isr_rules`.) Most microcontroller ports support hardware timers, except Zephyr and RP2 which only support virtual timers.
+
+[2] (source: machine_Timer.md | class Timer -- control hardware timers)
+[class Timer -- control hardware timers]
+Timer class provides the ability to trigger a Python callback function after an expiry time, or periodically at a regular interval.
+
+The available features and restrictions of Timer objects vary depending on the MicroPython board and port.
+
+If you are using a WiPy board please refer to `machine.TimerWiPy <machine.TimerWiPy>` instead of this class.
+
+[3] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > The use of object methods as callbacks)
+[Writing interrupt handlers > MicroPython issues > The use of object methods as callbacks]
+MicroPython supports this powerful technique which enables an ISR to share instance variables with the underlying code. It also enables a class implementing a device driver to support multiple device instances. The following example causes two LED's to flash at different rates.
+
+``` python
+import pyb, micropython
+micropython.alloc_emergency_exception_buf(100)
+class Foo(object):
+    def __init__(self, timer, led):
+        self.led = led
+        timer.callback(self.cb)
+    def cb(self, tim):
+        self.led.toggle()
+
+red = Foo(pyb.Timer(4, freq=1), pyb.LED(1))
+green = Foo(pyb.Timer(2, freq=0.8), pyb.LED(2))
+```
+
+[4] (source: isr_rules.md | Writing interrupt handlers)
+[Writing interrupt handlers]
+On suitable hardware MicroPython offers the ability to write interrupt handlers in Python. Interrupt handlers - also known as interrupt service routines (ISR's) - are defined as callback functions. These are executed in response to an event such as a timer trigger or a voltage change on a pin. Such events can occur at any point in the execution of the program code. This carries significant consequences, some specific to the MicroPython language. Others are common to all systems capable of responding to real time events. This document covers the language specific issues first, followed by a brief introduction to real time programming for those new to it.
+
+This introduction uses vague terms like ""slow"" or ""as fast as possible"". This is deliberate, as speeds are application dependent. Acceptable durations for an ISR are dependent on the rate at which interrupts occur, the nature of the main program, and the presence of other concurrent events.","['machine_Timer.md', 'machine_Timer.md', 'machine_Timer.md']",A virtual timer has an `id` of `-1` in MicroPython [1].,False,3,"[1] (source: machine_Timer.md | class Timer -- control hardware timers > Timer Types)
+[class Timer -- control hardware timers > Timer Types]
+There are two types of Timer in MicroPython, but not all ports support both:
+
+- Virtual timers. These are managed in software, and are generally more flexible. Multiple virtual timers can be constructed and active at once. The `id` of a virtual timer is `-1`.
+- Hardware timers. Hardware timers have integer `id` values starting at `0`. The number of available `id` values is determined by the hardware. Hardware timers may be more accurate for very fine sub-millisecond timing (especially when `hard=True` is supported and set, see `isr_rules`.) Most microcontroller ports support hardware timers, except Zephyr and RP2 which only support virtual timers.
+
+[2] (source: machine_Timer.md | class Timer -- control hardware timers > Constructors > Timer(id, /, ...))
+[class Timer -- control hardware timers > Constructors > Timer(id, /, ...)]
+Construct a new Timer object with the given `id`.
+
+On ports which support virtual timers the `id` parameter is optional - the default value is `-1` which constructs a virtual timer.
+
+On ports which support hardware timers, setting the `id` parameter to a non-negative integer determines which timer to use.
+
+`id` shall not be passed as a keyword argument.
+
+Any additional parameters are handled the same as `Timer.init()`.",retrieve,0,['What id does a virtual timer have in MicroPython?'],"['ROUTE -> retrieve (technical question about virtual timers)', ""RETRIEVE 'What id does a virtual timer have in MicroPython?' -> machine_Timer.md:Timer Types, machine_Timer.md:Timer(id, /, ...), machine_Timer.md:class Timer -- control hardwar, isr_rules.md:The use of object methods as c"", 'GRADE -> 2/4 relevant [1, 2]', 'GENERATE -> answered, citing [1]']",True,True,The system answer contains the key fact from the reference without any contradictions.,True,True,The system answer contains the key fact from the reference without any contradictions.
+D7,direct,What should I add to my program so that errors inside an interrupt handler produce an error report?,['isr_rules.md'],Allocate an emergency exception buffer: micropython.alloc_emergency_exception_buf(100).,"['isr_rules.md', 'isr_rules.md', 'isr_rules.md']","You should include the following code in your program to create a special buffer for error reporting in an interrupt handler:
+
+```python
+import micropython
+micropython.alloc_emergency_exception_buf(100)
+```
+
+This will allow MicroPython to produce an error report if an error occurs in an ISR [3].",False,1,"[1] (source: isr_rules.md | Writing interrupt handlers > General issues)
+[Writing interrupt handlers > General issues]
+This is merely a brief introduction to the subject of real time programming. Beginners should note that design errors in real time programs can lead to faults which are particularly hard to diagnose. This is because they can occur rarely and at intervals which are essentially random. It is crucial to get the initial design right and to anticipate issues before they arise. Both interrupt handlers and the main program need to be designed with an appreciation of the following issues.
+
+[2] (source: isr_rules.md | Writing interrupt handlers > General issues > Interrupt handler design)
+[Writing interrupt handlers > General issues > Interrupt handler design]
+r the case where the interrupt occurs at a time when the main program has accessed some, but not all, of the values. This can lead to inconsistencies.
+
+Consider the following design. An ISR stores incoming data in a bytearray, then adds the number of bytes received to an integer representing total bytes ready for processing. The main program reads the number of bytes, processes the bytes, then clears down the number of bytes ready. This will work until an interrupt occurs just after the main program has read the number of bytes. The ISR puts the added data into the buffer and updates the number received, but the main program has already read the number, so processes the data originally received. The newly arrived bytes are lost.
+
+There are various ways of avoiding this hazard, the simplest being to use a circular buffer. If it is not possible to use a structure with inherent thread safety other ways are described below.
+
+[3] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > The emergency exception buffer)
+[Writing interrupt handlers > MicroPython issues > The emergency exception buffer]
+If an error occurs in an ISR, MicroPython is unable to produce an error report unless a special buffer is created for the purpose. Debugging is simplified if the following code is included in any program using interrupts.
+
+``` python
+import micropython
+micropython.alloc_emergency_exception_buf(100)
+```
+
+The emergency exception buffer can only hold one exception stack trace. This means that if a second exception is thrown during the handling of an exception while the heap is locked, that second exception's stack trace will replace the original one - even if the second exception is cleanly handled. This can lead to confusing exception messages if the buffer is later printed.
+
+[4] (source: isr_rules.md | Writing interrupt handlers > General issues > Reentrancy)
+[Writing interrupt handlers > General issues > Reentrancy]
+A potential hazard may occur if a function or method is shared between the main program and one or more ISR's or between multiple ISR's. The issue here is that the function may itself be interrupted and a further instance of that function run. If this is to occur, the function must be designed to be reentrant. How this is done is an advanced topic beyond the scope of this tutorial.","['isr_rules.md', 'isr_rules.md', 'isr_rules.md']",You should add the following code to your program: `import micropython; micropython.alloc_emergency_exception_buf(100)` to create a special buffer for error reporting in interrupt service routines (ISRs) [1].,False,3,"[1] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > The emergency exception buffer)
+[Writing interrupt handlers > MicroPython issues > The emergency exception buffer]
+If an error occurs in an ISR, MicroPython is unable to produce an error report unless a special buffer is created for the purpose. Debugging is simplified if the following code is included in any program using interrupts.
+
+``` python
+import micropython
+micropython.alloc_emergency_exception_buf(100)
+```
+
+The emergency exception buffer can only hold one exception stack trace. This means that if a second exception is thrown during the handling of an exception while the heap is locked, that second exception's stack trace will replace the original one - even if the second exception is cleanly handled. This can lead to confusing exception messages if the buffer is later printed.",retrieve,0,['What should I add to my program so that errors inside an interrupt handler produce an error report?'],"['ROUTE -> retrieve (question about error handling in interrupt handlers)', ""RETRIEVE 'What should I add to my program so that errors inside an interrupt handler produce an error report?' -> isr_rules.md:The emergency exception buffer, isr_rules.md:General issues, isr_rules.md:Interrupts and the REPL, isr_rules.md:Critical sections"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> answered, citing [1]']",True,True,The system answer contains the key facts from the reference without any contradictions.,True,True,The system answer contains the key fact from the reference and does not contradict it.
+D8,direct,Which trigger values can be passed to Pin.irq()?,['machine_Pin.md'],"Pin.IRQ_FALLING, Pin.IRQ_RISING, Pin.IRQ_LOW_LEVEL, Pin.IRQ_HIGH_LEVEL (can be OR'ed).","['machine_Pin.md', 'machine_Pin.md', 'machine_Pin.md']","The trigger values that can be passed to Pin.irq() are:
+
+- `Pin.IRQ_FALLING` (interrupt on falling edge)
+- `Pin.IRQ_RISING` (interrupt on rising edge)
+- `Pin.IRQ_LOW_LEVEL` (interrupt on low level)
+- `Pin.IRQ_HIGH_LEVEL` (interrupt on high level)
+
+These values can also be OR'ed together to trigger on multiple events [2][3].",False,1,"[1] (source: machine_Pin.md | class Pin -- control I/O pins > Constants > Pin.DRIVE_0 Pin.DRIVE_1 Pin.DRIVE_2 | Pin.IRQ_FALLING Pin.IRQ_RISING Pin.IRQ_LOW_LEVEL Pin.IRQ_HIGH_LEVEL)
+[class Pin -- control I/O pins > Constants > Pin.DRIVE_0 Pin.DRIVE_1 Pin.DRIVE_2 | Pin.IRQ_FALLING Pin.IRQ_RISING Pin.IRQ_LOW_LEVEL Pin.IRQ_HIGH_LEVEL]
+Selects the pin drive strength. A port may define additional drive constants with increasing number corresponding to increasing drive strength.
+
+Pin.IRQ_FALLING Pin.IRQ_RISING Pin.IRQ_LOW_LEVEL Pin.IRQ_HIGH_LEVEL:
+Selects the IRQ trigger type.
+
+[2] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False))
+[class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False)]
+Set pin to ""0"" output level.
+
+Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False):
+Configure an interrupt handler to be called when the trigger source of the pin is active. If the pin mode is `Pin.IN` then the trigger source is the external value on the pin. If the pin mode is `Pin.OUT` then the trigger source is the output buffer of the pin. Otherwise, if the pin mode is `Pin.OPEN_DRAIN` then the trigger source is the output buffer for state '0' and the external pin value for state '1'.
+
+The arguments are:
+
+[3] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False))
+[class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False)]
+pin mode is `Pin.OPEN_DRAIN` then the trigger source is the output buffer for state '0' and the external pin value for state '1'.
+
+The arguments are:
+
+> - `handler` is an optional function to be called when the interrupt triggers. The handler must take exactly one argument which is the `Pin` instance.
+>
+> - `trigger` configures the event which can generate an interrupt. Possible values are:
+>
+>   - `Pin.IRQ_FALLING` interrupt on falling edge.
+>   - `Pin.IRQ_RISING` interrupt on rising edge.
+>   - `Pin.IRQ_LOW_LEVEL` interrupt on low level.
+>   - `Pin.IRQ_HIGH_LEVEL` interrupt on high level.
+>
+>   These values can be OR'ed together to trigger on multiple events.
+>
+> - `priority` sets the priority level of the interrupt. The values it can take are port-specific, but higher values always represent higher priorities.
+>
+> - `wake` selects the power mode in which this interrupt can wake up the system. It can be `machine.IDLE`, `machine.SLEEP` or `machine.DEEPSLEEP`. These values can also be OR'ed together to make a pin generate interrupts in more than one power mode.
+>
+> - `hard` if true a hardware interrupt is used. This reduces the delay between the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`. Not all ports support this argument.
+
+[4] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False))
+[class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False)]
+e delay between the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`.
+
+Returns an irq object.
+
+Due to limitations of the hardware not all trigger events are available on all ports.
+
+| Port / Trigger | IRQ_RXIDLE | IRQ_RX | IRQ_TXIDLE | IRQ_BREAK |
+|---|---|---|---|---|
+| CC3200 | no | yes | no | no |
+| ESP32 | yes | yes | no | yes |
+| MIMXRT | yes | no | yes | no |
+| NRF | no | yes | yes | no |
+| PSOC-EDGE | yes | no | yes | yes |
+| RENESAS-RA | yes | yes | no | no |
+| RP2 | yes | no | yes | yes |
+| SAMD | yes | yes | yes | no |
+| STM32 | yes | yes | no | no |
+
+Availability of triggers
+
+**Note:**
+
+- The ESP32 port does not support the option hard=True.","['machine_Pin.md', 'machine_Pin.md', 'machine_UART.md']",I could not find the answer to this in the provided documents.,True,3,"[1] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False))
+[class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False)]
+pin mode is `Pin.OPEN_DRAIN` then the trigger source is the output buffer for state '0' and the external pin value for state '1'.
+
+The arguments are:
+
+> - `handler` is an optional function to be called when the interrupt triggers. The handler must take exactly one argument which is the `Pin` instance.
+>
+> - `trigger` configures the event which can generate an interrupt. Possible values are:
+>
+>   - `Pin.IRQ_FALLING` interrupt on falling edge.
+>   - `Pin.IRQ_RISING` interrupt on rising edge.
+>   - `Pin.IRQ_LOW_LEVEL` interrupt on low level.
+>   - `Pin.IRQ_HIGH_LEVEL` interrupt on high level.
+>
+>   These values can be OR'ed together to trigger on multiple events.
+>
+> - `priority` sets the priority level of the interrupt. The values it can take are port-specific, but higher values always represent higher priorities.
+>
+> - `wake` selects the power mode in which this interrupt can wake up the system. It can be `machine.IDLE`, `machine.SLEEP` or `machine.DEEPSLEEP`. These values can also be OR'ed together to make a pin generate interrupts in more than one power mode.
+>
+> - `hard` if true a hardware interrupt is used. This reduces the delay between the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`. Not all ports support this argument.
+
+[2] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False))
+[class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False)]
+Set pin to ""0"" output level.
+
+Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False):
+Configure an interrupt handler to be called when the trigger source of the pin is active. If the pin mode is `Pin.IN` then the trigger source is the external value on the pin. If the pin mode is `Pin.OUT` then the trigger source is the output buffer of the pin. Otherwise, if the pin mode is `Pin.OPEN_DRAIN` then the trigger source is the output buffer for state '0' and the external pin value for state '1'.
+
+The arguments are:",retrieve,0,['Which trigger values can be passed to Pin.irq()?'],"['ROUTE -> retrieve (technical question about Pin.irq())', ""RETRIEVE 'Which trigger values can be passed to Pin.irq()?' -> machine_Pin.md:Pin.off() | Pin.irq(handler=No, machine_Pin.md:Pin.off() | Pin.irq(handler=No, machine_UART.md:UART.irq(handler=None, trigger, machine_Pin.md:Pin.off() | Pin.irq(handler=No"", 'GRADE -> 2/4 relevant [1, 2]', 'GENERATE -> refused (passages do not support an answer)']",True,True,The system answer includes all the key facts from the reference without any contradictions.,,False,refused
+H1,hard,"On my ESP32 I want the lowest-jitter timer callback possible, so I'd like it to run in hard interrupt context. Will that work?","['esp32_quickref.md', 'machine_Timer.md']",No: on the ESP32 timer callbacks are soft interrupts; hard=True raises ValueError (hard mode would minimise jitter on ports that support it).,"['isr_rules.md', 'isr_rules.md', 'isr_rules.md']",I could not find the answer to this in the provided documents.,True,1,"[1] (source: isr_rules.md | Writing interrupt handlers > General issues > Critical sections)
+[Writing interrupt handlers > General issues > Critical sections]
+this situation is an advanced topic beyond the scope of this introduction other than to note that mutex objects described below can sometimes be used.
+
+Disabling interrupts for the duration of a critical section is the usual and simplest way to proceed, but it disables all interrupts rather than merely the one with the potential to cause problems. It is generally undesirable to disable an interrupt for long. In the case of timer interrupts it introduces variability to the time when a callback occurs. In the case of device interrupts, it can lead to the device being serviced too late with possible loss of data or overrun errors in the device hardware. Like ISR's, a critical section in the main code should have a short, predictable duration.
+
+[2] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > Using micropython.schedule)
+[Writing interrupt handlers > MicroPython issues > Using micropython.schedule]
+This function enables an ISR to schedule a callback for execution ""very soon"". The callback is queued for execution which will take place at a time when the heap is not locked. Hence it can create Python objects and use floats. The callback is also guaranteed to run at a time when the main program has completed any update of Python objects, so the callback will not encounter partially updated objects.
+
+Typical usage is to handle sensor hardware. The ISR acquires data from the hardware and enables it to issue a further interrupt. It then schedules a callback to process the data.
+
+Scheduled callbacks should comply with the principles of interrupt handler design outlined below. This is to avoid problems resulting from I/O activity and the modification of shared data which can arise in any code which preempts the main program loop.
+
+[3] (source: isr_rules.md | Writing interrupt handlers)
+[Writing interrupt handlers]
+On suitable hardware MicroPython offers the ability to write interrupt handlers in Python. Interrupt handlers - also known as interrupt service routines (ISR's) - are defined as callback functions. These are executed in response to an event such as a timer trigger or a voltage change on a pin. Such events can occur at any point in the execution of the program code. This carries significant consequences, some specific to the MicroPython language. Others are common to all systems capable of responding to real time events. This document covers the language specific issues first, followed by a brief introduction to real time programming for those new to it.
+
+This introduction uses vague terms like ""slow"" or ""as fast as possible"". This is deliberate, as speeds are application dependent. Acceptable durations for an ISR are dependent on the rate at which interrupts occur, the nature of the main program, and the presence of other concurrent events.
+
+[4] (source: isr_rules.md | Writing interrupt handlers > General issues > Interrupt handler design)
+[Writing interrupt handlers > General issues > Interrupt handler design]
+As mentioned above, ISR's should be designed to be as simple as possible. They should always return in a short, predictable period of time. This is important because when the ISR is running, the main loop is not: inevitably the main loop experiences pauses in its execution at random points in the code. Such pauses can be a source of hard to diagnose bugs particularly if their duration is long or variable. In order to understand the implications of ISR run time, a basic grasp of interrupt priorities is required.","['machine_Timer.md', 'esp32_quickref.md', 'isr_rules.md']","Yes, you can set the timer callback to run in hard interrupt context by setting the `hard` argument to `True` in the Timer.init method, which minimizes delay and jitter [1].",False,3,"[1] (source: machine_Timer.md | class Timer -- control hardware timers > Methods > Timer.init(\*, mode=Timer.PERIODIC, freq=-1, period=-1, callback=None, hard=True))
+[class Timer -- control hardware timers > Methods > Timer.init(\*, mode=Timer.PERIODIC, freq=-1, period=-1, callback=None, hard=True)]
+=100, callback=mycallback)
+
+    # one shot firing after 1000ms
+    tim.init(mode=Timer.ONE_SHOT, period=1000, callback=mycallback)
+
+Keyword arguments:
+
+> - `mode` can be one of:
+>
+>   - `Timer.ONE_SHOT` - The timer runs once until the configured period of the channel expires.
+>   - `Timer.PERIODIC` - The timer runs periodically at the configured frequency of the channel.
+>
+> - `freq` - The timer frequency, in units of Hz. The upper bound of the frequency is dependent on the port. When both the `freq` and `period` arguments are given, `freq` has a higher priority and `period` is ignored.
+>
+> - `period` - The timer period, in milliseconds.
+>
+> - `callback` - The callable to call upon expiration of the timer period. The callback must take one argument, which is passed the Timer object.
+>
+>   The `callback` argument shall be specified. Otherwise an exception will occur upon timer expiration: `TypeError: 'NoneType' object isn't callable`
+>
+> - `hard` can be one of:
+>
+>   - `True` - The callback will be executed in hard interrupt context, which minimises delay and jitter but is subject to the limitations described in `isr_rules`. Not all ports support hard interrupts, see the port documentation for more information.
+>   - `False` - The callback will be scheduled as a soft interrupt, allowing it to allocate but possibly also introducing garbage-collection delays and jitter.
+>
+>   The default value of this parameter is port-specific for historical reasons.",retrieve,0,"[""On my ESP32 I want the lowest-jitter timer callback possible, so I'd like it to run in hard interrupt context. Will that work?""]","['ROUTE -> retrieve (technical question about timer callbacks and interrupts)', ""RETRIEVE 'On my ESP32 I want the lowest-jitter timer callback possible, so I'd like it to run in hard interrupt context. Will that work?' -> machine_Timer.md:Timer.init(\\*, mode=Timer.PERI, esp32_quickref.md:Timers, isr_rules.md:Interrupts and the REPL, isr_rules.md:Using micropython.schedule"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> answered, citing [1]']",,False,refused,True,False,"The system answer incorrectly states that setting the `hard` argument to `True` is possible, contradicting the reference."
+H2,hard,"How can my ESP32 code get notified once a burst of serial bytes has finished arriving, and can that notification run as a hardware interrupt?",['machine_UART.md'],Use UART.irq with trigger UART.IRQ_RXIDLE (supported on ESP32); the ESP32 port does not support hard=True.,"['machine_UART.md', 'machine_UART.md', 'isr_rules.md']","You can use the `UART.irq()` method with the `IRQ_RXIDLE` trigger on the ESP32 to get notified once a burst of serial bytes has finished arriving. This notification can run as a hardware interrupt, but note that the ESP32 port does not support the option `hard=True` for the interrupt handler [1][2].",False,1,"[1] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False))
+[class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False)]
+| yes | yes | yes | no |
+| STM32 | yes | yes | no | no |
+
+Availability of triggers
+
+**Note:**
+
+- The ESP32 port does not support the option hard=True.
+
+- The rp2 port's UART.IRQ_TXIDLE is only triggered when the message is longer than 5 characters and the trigger happens when still 5 characters are to be sent.
+- The rp2 port's UART.IRQ_BREAK needs receiving valid characters for triggering again.
+- The SAMD port's UART.IRQ_TXIDLE is triggered while the last character is sent.
+- On STM32F4xx MCU's, using the trigger UART.IRQ_RXIDLE the handler will be called once after the first character and then after the end of the message, when the line is idle.
+
+Availability: cc3200, esp32, mimxrt, nrf, psoc-edge, renesas-ra, rp2, samd, stm32.
+
+[2] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False))
+[class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False)]
+e delay between the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`.
+
+Returns an irq object.
+
+Due to limitations of the hardware not all trigger events are available on all ports.
+
+| Port / Trigger | IRQ_RXIDLE | IRQ_RX | IRQ_TXIDLE | IRQ_BREAK |
+|---|---|---|---|---|
+| CC3200 | no | yes | no | no |
+| ESP32 | yes | yes | no | yes |
+| MIMXRT | yes | no | yes | no |
+| NRF | no | yes | yes | no |
+| PSOC-EDGE | yes | no | yes | yes |
+| RENESAS-RA | yes | yes | no | no |
+| RP2 | yes | no | yes | yes |
+| SAMD | yes | yes | yes | no |
+| STM32 | yes | yes | no | no |
+
+Availability of triggers
+
+**Note:**
+
+- The ESP32 port does not support the option hard=True.
+
+[3] (source: isr_rules.md | Writing interrupt handlers > General issues > Interrupt handler design)
+[Writing interrupt handlers > General issues > Interrupt handler design]
+r the case where the interrupt occurs at a time when the main program has accessed some, but not all, of the values. This can lead to inconsistencies.
+
+Consider the following design. An ISR stores incoming data in a bytearray, then adds the number of bytes received to an integer representing total bytes ready for processing. The main program reads the number of bytes, processes the bytes, then clears down the number of bytes ready. This will work until an interrupt occurs just after the main program has read the number of bytes. The ISR puts the added data into the buffer and updates the number received, but the main program has already read the number, so processes the data originally received. The newly arrived bytes are lost.
+
+There are various ways of avoiding this hazard, the simplest being to use a circular buffer. If it is not possible to use a structure with inherent thread safety other ways are described below.
+
+[4] (source: isr_rules.md | Writing interrupt handlers > General issues > Interrupt handler design)
+[Writing interrupt handlers > General issues > Interrupt handler design]
+he first. However if the rate of incoming interrupts consistently exceeds the capacity of the ISR to service them the outcome will not be a happy one.
+
+Consequently looping constructs should be avoided or minimised. I/O to devices other than to the interrupting device should normally be avoided: I/O such as disk access, `print` statements and UART access is relatively slow, and its duration may vary. A further issue here is that filesystem functions are not reentrant: using filesystem I/O in an ISR and the main program would be hazardous. Crucially ISR code should not wait on an event. I/O is acceptable if the code can be guaranteed to return in a predictable period, for example toggling a pin or LED. Accessing the interrupting device via I2C or SPI may be necessary but the time taken for such accesses should be calculated or measured and its impact on the application assessed.","['machine_UART.md', 'esp32_quickref.md', 'machine_UART.md']","To get notified once a burst of serial bytes has finished arriving on the ESP32, you can use the UART.irq() method with the trigger set to IRQ_RXIDLE. However, note that the ESP32 does not support the option hard=True for hardware interrupts, meaning the notification cannot run as a hardware interrupt [1][2].",False,3,"[1] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False))
+[class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False)]
+e delay between the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`.
+
+Returns an irq object.
+
+Due to limitations of the hardware not all trigger events are available on all ports.
+
+| Port / Trigger | IRQ_RXIDLE | IRQ_RX | IRQ_TXIDLE | IRQ_BREAK |
+|---|---|---|---|---|
+| CC3200 | no | yes | no | no |
+| ESP32 | yes | yes | no | yes |
+| MIMXRT | yes | no | yes | no |
+| NRF | no | yes | yes | no |
+| PSOC-EDGE | yes | no | yes | yes |
+| RENESAS-RA | yes | yes | no | no |
+| RP2 | yes | no | yes | yes |
+| SAMD | yes | yes | yes | no |
+| STM32 | yes | yes | no | no |
+
+Availability of triggers
+
+**Note:**
+
+- The ESP32 port does not support the option hard=True.
+
+[2] (source: machine_UART.md | class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False))
+[class UART -- duplex serial communication bus > Methods > UART.irq(handler=None, trigger=0, hard=False)]
+| yes | yes | yes | no |
+| STM32 | yes | yes | no | no |
+
+Availability of triggers
+
+**Note:**
+
+- The ESP32 port does not support the option hard=True.
+
+- The rp2 port's UART.IRQ_TXIDLE is only triggered when the message is longer than 5 characters and the trigger happens when still 5 characters are to be sent.
+- The rp2 port's UART.IRQ_BREAK needs receiving valid characters for triggering again.
+- The SAMD port's UART.IRQ_TXIDLE is triggered while the last character is sent.
+- On STM32F4xx MCU's, using the trigger UART.IRQ_RXIDLE the handler will be called once after the first character and then after the end of the message, when the line is idle.
+
+Availability: cc3200, esp32, mimxrt, nrf, psoc-edge, renesas-ra, rp2, samd, stm32.",retrieve,0,"['How can my ESP32 code get notified once a burst of serial bytes has finished arriving, and can that notification run as a hardware interrupt?']","['ROUTE -> retrieve (technical question about ESP32 serial communication and interrupts)', ""RETRIEVE 'How can my ESP32 code get notified once a burst of serial bytes has finished arriving, and can that notification run as a hardware interrupt?' -> machine_UART.md:UART.irq(handler=None, trigger, esp32_quickref.md:UART (serial bus), machine_UART.md:UART.irq(handler=None, trigger, isr_rules.md:Interrupt handler design"", 'GRADE -> 2/4 relevant [1, 3]', 'GENERATE -> answered, citing [1, 2]']",True,True,The system answer accurately reflects the key facts from the reference without contradictions.,True,True,The system answer accurately reflects the key facts from the reference without contradictions.
+H3,hard,"My pin-change callback averages sensor readings as floats and it crashes. Why, and how should I restructure it?","['isr_rules.md', 'machine_Pin.md']","Hard interrupt handlers cannot allocate memory and floats are objects; keep the ISR short, use pre-allocated buffers/integers and defer float work with micropython.schedule or to the main loop.","['isr_rules.md', 'machine_Pin.md', 'isr_rules.md']","Using floats in interrupt service routines (ISRs) is generally discouraged because hardware devices typically handle integers, and conversion to floats is usually done in the main loop. This can lead to issues, especially if the ISR is trying to average sensor readings as floats, which may cause crashes. To restructure your callback, you should avoid using floats and instead use integer or boolean types, or integer arrays for faster access. If you need to share data between the ISR and the main loop, consider using global variables or pre-allocated integer arrays to prevent inconsistencies [1][3].",False,1,"[1] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > Overcoming the float limitation)
+[Writing interrupt handlers > MicroPython issues > Overcoming the float limitation]
+In general it is best to avoid using floats in ISR code: hardware devices normally handle integers and conversion to floats is normally done in the main loop. However there are a few DSP algorithms which require floating point. On platforms with hardware floating point (such as the Pyboard) the inline ARM Thumb assembler can be used to work round this limitation. This is because the processor stores float values in a machine word; values can be shared between the ISR and main program code via an array of floats.
+
+[2] (source: machine_Pin.md | class Pin -- control I/O pins)
+[class Pin -- control I/O pins]
+value low then high
+    p0.value(0)
+    p0.value(1)
+
+    # create an input pin on pin #2, with a pull up resistor
+    p2 = Pin(2, Pin.IN, Pin.PULL_UP)
+
+    # read and print the pin value
+    print(p2.value())
+
+    # reconfigure pin #0 in input mode with a pull down resistor
+    p0.init(p0.IN, p0.PULL_DOWN)
+
+    # configure an irq callback
+    p0.irq(lambda p:print(p))
+
+[3] (source: isr_rules.md | Writing interrupt handlers > General issues > Interrupt handler design)
+[Writing interrupt handlers > General issues > Interrupt handler design]
+vice via I2C or SPI may be necessary but the time taken for such accesses should be calculated or measured and its impact on the application assessed.
+
+There is usually a need to share data between the ISR and the main loop. This may be done either through global variables or via class or instance variables. Variables are typically integer or boolean types, or integer or byte arrays (a pre-allocated integer array offers faster access than a list). Where multiple values are modified by the ISR it is necessary to consider the case where the interrupt occurs at a time when the main program has accessed some, but not all, of the values. This can lead to inconsistencies.
+
+[4] (source: machine_Pin.md | class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False))
+[class Pin -- control I/O pins > Methods > Pin.off() | Pin.irq(handler=None, trigger=(Pin.IRQ_FALLING \| Pin.IRQ_RISING), \*, priority=1, wake=None, hard=False)]
+en the pin change and the handler being called. Hard interrupt handlers may not allocate memory; see `isr_rules`. Not all ports support this argument.
+
+This method returns a callback object.
+
+The following methods are not part of the core Pin API and only implemented on certain ports.","['isr_rules.md', 'machine_Pin.md', 'isr_rules.md']","Your pin-change callback likely crashes because it is trying to create Python objects or use floats while the heap is locked during the interrupt service routine (ISR). To restructure it, you should schedule the averaging operation as a callback using micropython.schedule, which allows the callback to run when the heap is not locked and ensures it won't encounter partially updated objects from the main program [1][2].",False,3,"[1] (source: isr_rules.md | Writing interrupt handlers > MicroPython issues > Using micropython.schedule)
+[Writing interrupt handlers > MicroPython issues > Using micropython.schedule]
+This function enables an ISR to schedule a callback for execution ""very soon"". The callback is queued for execution which will take place at a time when the heap is not locked. Hence it can create Python objects and use floats. The callback is also guaranteed to run at a time when the main program has completed any update of Python objects, so the callback will not encounter partially updated objects.
+
+Typical usage is to handle sensor hardware. The ISR acquires data from the hardware and enables it to issue a further interrupt. It then schedules a callback to process the data.
+
+Scheduled callbacks should comply with the principles of interrupt handler design outlined below. This is to avoid problems resulting from I/O activity and the modification of shared data which can arise in any code which preempts the main program loop.
+
+[2] (source: isr_rules.md | Writing interrupt handlers)
+[Writing interrupt handlers]
+On suitable hardware MicroPython offers the ability to write interrupt handlers in Python. Interrupt handlers - also known as interrupt service routines (ISR's) - are defined as callback functions. These are executed in response to an event such as a timer trigger or a voltage change on a pin. Such events can occur at any point in the execution of the program code. This carries significant consequences, some specific to the MicroPython language. Others are common to all systems capable of responding to real time events. This document covers the language specific issues first, followed by a brief introduction to real time programming for those new to it.
+
+This introduction uses vague terms like ""slow"" or ""as fast as possible"". This is deliberate, as speeds are application dependent. Acceptable durations for an ISR are dependent on the rate at which interrupts occur, the nature of the main program, and the presence of other concurrent events.",retrieve,0,"['My pin-change callback averages sensor readings as floats and it crashes. Why, and how should I restructure it?']","['ROUTE -> retrieve (technical question about pin-change callback and sensor readings)', ""RETRIEVE 'My pin-change callback averages sensor readings as floats and it crashes. Why, and how should I restructure it?' -> isr_rules.md:Using micropython.schedule, machine_Pin.md:Pin.off() | Pin.irq(handler=No, isr_rules.md:Writing interrupt handlers, machine_Pin.md:class Pin -- control I/O pins"", 'GRADE -> 2/4 relevant [1, 3]', 'GENERATE -> answered, citing [1, 2]']",True,False,"The system answer does not mention the need to keep the ISR short or the use of micropython.schedule, which are key points in the reference.",True,True,"The system answer accurately reflects the key facts from the reference, explaining why the crash occurs and how to restructure the code without introducing contradictions."
+H4,hard,"Which pins does hardware I2C bus 0 use by default on the ESP32, and does my sensor need any extra components on those lines?","['esp32_quickref.md', 'machine_I2C.md']","SCL = GPIO18, SDA = GPIO19; both lines need pull-ups (typically 1-10 kOhm to Vcc) unless the board already has them.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",The hardware I2C bus 0 on the ESP32 uses pin 18 for SCL and pin 19 for SDA by default [1]. I could not find the answer to whether your sensor needs any extra components on those lines in the provided documents.,True,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Hardware I2C bus)
+[Quick reference for the ESP32 > Hardware I2C bus]
+There are two hardware I2C peripherals with identifiers 0 and 1. Any available output-capable pins can be used for SCL and SDA but the defaults are given below.
+
+| \\  | I2C(0) | I2C(1) |
+|-----|--------|--------|
+| scl | 18     | 25     |
+| sda | 19     | 26     |
+
+The driver is accessed via the `machine.I2C <machine.I2C>` class and has the same methods as software I2C above:
+
+    from machine import Pin, I2C
+
+    i2c = I2C(0)
+    i2c = I2C(1, scl=Pin(5), sda=Pin(4), freq=400000)
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Pins and GPIO)
+[Quick reference for the ESP32 > Pins and GPIO]
+Use the `machine.Pin <machine.Pin>` class:
+
+    from machine import Pin
+
+    p0 = Pin(0, Pin.OUT)    # create output pin on GPIO0
+    p0.on()                 # set pin to ""on"" (high) level
+    p0.off()                # set pin to ""off"" (low) level
+    p0.value(1)             # set pin to on/high
+
+    p2 = Pin(2, Pin.IN)     # create input pin on GPIO2
+    print(p2.value())       # get value, 0 or 1
+
+    p4 = Pin(4, Pin.IN, Pin.PULL_UP) # enable internal pull-up resistor
+    p5 = Pin(5, Pin.OUT, value=1) # set pin high on creation
+    p6 = Pin(6, Pin.OUT, drive=Pin.DRIVE_3) # set maximum drive strength
+
+Available Pins are from the following ranges (inclusive): 0-19, 21-23, 25-27, 32-39. These correspond to the actual GPIO pin numbers of ESP32 chip. Note that many end-user boards use their own adhoc pin numbering (marked e.g. D0, D1, ...). For mapping between board logical pins and physical chip pins consult your board documentation.
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Software I2C bus)
+[Quick reference for the ESP32 > Software I2C bus]
+Software I2C (using bit-banging) works on all output-capable pins, and is accessed via the `machine.SoftI2C <machine.SoftI2C>` class:
+
+    from machine import Pin, SoftI2C
+
+    i2c = SoftI2C(scl=Pin(5), sda=Pin(4), freq=100000)
+
+    i2c.scan()              # scan for devices
+
+    i2c.readfrom(0x3a, 4)   # read 4 bytes from device with address 0x3a
+    i2c.writeto(0x3a, '12') # write '12' to device with address 0x3a
+
+    buf = bytearray(10)     # create a buffer with 10 bytes
+    i2c.writeto(0x3a, buf)  # write the given buffer to the peripheral
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > I2S bus)
+[Quick reference for the ESP32 > I2S bus]
+See `machine.I2S <machine.I2S>`. :
+
+    from machine import I2S, Pin
+
+    i2s = I2S(0, sck=Pin(13), ws=Pin(14), sd=Pin(34), mode=I2S.TX, bits=16, format=I2S.STEREO, rate=44100, ibuf=40000) # create I2S object
+    i2s.write(buf)             # write buffer of audio samples to I2S device
+
+    i2s = I2S(1, sck=Pin(33), ws=Pin(25), sd=Pin(32), mode=I2S.RX, bits=16, format=I2S.MONO, rate=22050, ibuf=40000) # create I2S object
+    i2s.readinto(buf)          # fill buffer with audio samples from I2S device
+
+The I2S class is currently available as a Technical Preview. During the preview period, feedback from users is encouraged. Based on this feedback, the I2S class API and implementation may be changed.
+
+ESP32 has two I2S buses with id=0 and id=1","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,3,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Hardware I2C bus)
+[Quick reference for the ESP32 > Hardware I2C bus]
+There are two hardware I2C peripherals with identifiers 0 and 1. Any available output-capable pins can be used for SCL and SDA but the defaults are given below.
+
+| \\  | I2C(0) | I2C(1) |
+|-----|--------|--------|
+| scl | 18     | 25     |
+| sda | 19     | 26     |
+
+The driver is accessed via the `machine.I2C <machine.I2C>` class and has the same methods as software I2C above:
+
+    from machine import Pin, I2C
+
+    i2c = I2C(0)
+    i2c = I2C(1, scl=Pin(5), sda=Pin(4), freq=400000)",retrieve,0,"['Which pins does hardware I2C bus 0 use by default on the ESP32, and does my sensor need any extra components on those lines?']","['ROUTE -> retrieve (technical question about I2C pins and components)', ""RETRIEVE 'Which pins does hardware I2C bus 0 use by default on the ESP32, and does my sensor need any extra components on those lines?' -> esp32_quickref.md:Hardware I2C bus, esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:UART (serial bus), esp32_quickref.md:Software I2C bus"", 'GRADE -> 1/4 relevant [1]', 'GENERATE -> refused (passages do not support an answer)']",,False,refused,,False,refused
+U1,unanswerable,How do I start Bluetooth Low Energy advertising on the ESP32 in MicroPython?,[],Not covered (docs only mention releasing Bluetooth controller memory).,"['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+    esp32.raw_temperature() # read the internal temperature of the MCU, in Fahrenheit
+    esp32.ULP()             # access to the Ultra-Low-Power Co-processor, not on ESP32C3/C6
+
+Note that the temperature sensor in the ESP32 will typically read higher than ambient due to the IC getting warm while it runs. This effect can be minimised by reading the temperature sensor immediately after waking up from sleep.
+
+ESP32C3, ESP32C6, ESP32S2, and ESP32S3 also have an internal temperature sensor available. It is implemented a bit differently to the ESP32 and returns the temperature in Celsius:
+
+    esp32.mcu_temperature() # read the internal temperature of the MCU, in Celsius
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Networking > WLAN)
+[Quick reference for the ESP32 > Networking > WLAN]
+tablished the `socket <socket>` module can be used to create and use TCP/UDP sockets as usual, and the `requests` module for convenient HTTP requests.
+
+After a call to `wlan.connect()`, the device will by default retry to connect **forever**, even when the authentication failed or no AP is in range. `wlan.status()` will return `network.STAT_CONNECTING` in this state until a connection succeeds or the interface gets disabled. This can be changed by calling `wlan.config(reconnects=n)`, where n are the number of desired reconnect attempts (0 means it won't retry, -1 will restore the default behaviour of trying to reconnect forever).
+
+MicroPython ESP32 port supports WPA2/3 Personal as well as 5 GHz band mode (on 5 GHz capable devices only). It is possible to enable support for WPA Enterprise at compile time. Please refer to the `network.WLAN` class documentation.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > Memory Management)
+[Quick reference for the ESP32 > Memory Management]
+The ESP32 port has to balance available RAM between the ESP-IDF heap (managed by the RTOS running under MicroPython) and the `MicroPython heap <heap>` (managed by MicroPython). MicroPython dynamically allocate blocks from the ESP-IDF heap to add to the MicroPython heap as needed. MicroPython attempts to double the MicroPython heap size each time it grows, although if this is not possible then it will add a smaller block of memory.
+
+This means that under memory pressure (i.e. when free memory is low), the amount of memory available for ESP-IDF may be rapidly exhausted leading to errors being returned from socket APIs, TLS sessions, etc.
+
+The function `esp32.idf_heap_info()` can be used for detailed tracking of ESP-IDF heap memory.
+
+**Note:** On the original ESP32 (only), it's possible to call `esp32.bt_controller_mem_release()` and reclaim around 40KB of memory if Bluetooth will not be used.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,6,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Memory Management)
+[Quick reference for the ESP32 > Memory Management]
+The ESP32 port has to balance available RAM between the ESP-IDF heap (managed by the RTOS running under MicroPython) and the `MicroPython heap <heap>` (managed by MicroPython). MicroPython dynamically allocate blocks from the ESP-IDF heap to add to the MicroPython heap as needed. MicroPython attempts to double the MicroPython heap size each time it grows, although if this is not possible then it will add a smaller block of memory.
+
+This means that under memory pressure (i.e. when free memory is low), the amount of memory available for ESP-IDF may be rapidly exhausted leading to errors being returned from socket APIs, TLS sessions, etc.
+
+The function `esp32.idf_heap_info()` can be used for detailed tracking of ESP-IDF heap memory.
+
+**Note:** On the original ESP32 (only), it's possible to call `esp32.bt_controller_mem_release()` and reclaim around 40KB of memory if Bluetooth will not be used.
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+    esp32.raw_temperature() # read the internal temperature of the MCU, in Fahrenheit
+    esp32.ULP()             # access to the Ultra-Low-Power Co-processor, not on ESP32C3/C6
+
+Note that the temperature sensor in the ESP32 will typically read higher than ambient due to the IC getting warm while it runs. This effect can be minimised by reading the temperature sensor immediately after waking up from sleep.
+
+ESP32C3, ESP32C6, ESP32S2, and ESP32S3 also have an internal temperature sensor available. It is implemented a bit differently to the ESP32 and returns the temperature in Celsius:
+
+    esp32.mcu_temperature() # read the internal temperature of the MCU, in Celsius
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > Networking > WLAN)
+[Quick reference for the ESP32 > Networking > WLAN]
+tablished the `socket <socket>` module can be used to create and use TCP/UDP sockets as usual, and the `requests` module for convenient HTTP requests.
+
+After a call to `wlan.connect()`, the device will by default retry to connect **forever**, even when the authentication failed or no AP is in range. `wlan.status()` will return `network.STAT_CONNECTING` in this state until a connection succeeds or the interface gets disabled. This can be changed by calling `wlan.config(reconnects=n)`, where n are the number of desired reconnect attempts (0 means it won't retry, -1 will restore the default behaviour of trying to reconnect forever).
+
+MicroPython ESP32 port supports WPA2/3 Personal as well as 5 GHz band mode (on 5 GHz capable devices only). It is possible to enable support for WPA Enterprise at compile time. Please refer to the `network.WLAN` class documentation.",retrieve,2,"['How do I start Bluetooth Low Energy advertising on the ESP32 in MicroPython?', 'BluetoothLowEnergy.startAdvertising() method ESP32 MicroPython', 'BluetoothLowEnergy.startAdvertising() method parameters and usage in MicroPython ESP32']","['ROUTE -> retrieve (technical question about Bluetooth Low Energy advertising)', ""RETRIEVE 'How do I start Bluetooth Low Energy advertising on the ESP32 in MicroPython?' -> esp32_quickref.md:Memory Management, esp32_quickref.md:WebREPL (web browser interacti, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Installing MicroPython | Gener"", 'GRADE -> 0/4 relevant []', ""REWRITE #1 -> 'BluetoothLowEnergy.startAdvertising() method ESP32 MicroPython'"", ""RETRIEVE 'BluetoothLowEnergy.startAdvertising() method ESP32 MicroPython' -> esp32_quickref.md:Memory Management, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:WebREPL (web browser interacti, esp32_quickref.md:WLAN"", 'GRADE -> 0/4 relevant []', ""REWRITE #2 -> 'BluetoothLowEnergy.startAdvertising() method parameters and usage in MicroPython ESP32'"", ""RETRIEVE 'BluetoothLowEnergy.startAdvertising() method parameters and usage in MicroPython ESP32' -> esp32_quickref.md:Memory Management, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:WLAN"", 'GRADE -> 0/4 relevant []', 'REFUSE after 2 rewrite(s)']",,True,refused,,True,refused
+U2,unanswerable,What is the maximum SPI clock frequency on the Raspberry Pi Pico (RP2040)?,[],Not covered (only ESP32 SPI speeds are documented).,"['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Hardware SPI bus)
+[Quick reference for the ESP32 > Hardware SPI bus]
+There are two hardware SPI channels that allow faster transmission rates (up to 80Mhz). These may be used on any IO pins that support the required direction and are otherwise unused (see `Pins_and_GPIO`) but if they are not configured to their default pins then they need to pass through an extra layer of GPIO multiplexing, which can impact their reliability at high speeds. Hardware SPI channels are limited to 40MHz when used on pins other than the default ones listed below.
+
+| \\   | HSPI (id=1) | VSPI (id=2) |
+|------|-------------|-------------|
+| sck  | 14          | 18          |
+| mosi | 13          | 23          |
+| miso | 12          | 19          |
+
+Hardware SPI is accessed via the `machine.SPI <machine.SPI>` class and has the same methods as software SPI above:
+
+    from machine import Pin, SPI
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > PWM (pulse width modulation))
+[Quick reference for the ESP32 > PWM (pulse width modulation)]
+PWM can be enabled on all output-enabled pins. The base frequency can range from 1Hz to 40MHz but there is a tradeoff; as the base frequency *increases* the duty resolution *decreases*. See [LED Control](https://docs.espressif.com/projects/esp-idf/en/latest/api-reference/peripherals/ledc.html) for more details.
+
+Use the `machine.PWM <machine.PWM>` class:
+
+    from machine import Pin, PWM, lightsleep
+
+    pwm0 = PWM(Pin(0), freq=5000, duty_u16=32768) # create PWM object from a pin
+    freq = pwm0.freq()         # get current frequency
+    pwm0.freq(1000)            # set PWM frequency from 1Hz to 40MHz
+
+    duty = pwm0.duty()         # get current duty cycle, range 0-1023 (default 512, 50%)
+    pwm0.duty(256)             # set duty cycle from 0 to 1023 as a ratio duty/1023, (now 25%)
+
+    duty_u16 = pwm0.duty_u16() # get current duty cycle, range 0-65535
+    pwm0.duty_u16(65536*3//4)  # set duty cycle from 0 to 65535 as a ratio duty_u16/65535, (now 75%)
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > PWM (pulse width modulation))
+[Quick reference for the ESP32 > PWM (pulse width modulation)]
+= (groups * channels) | 16 | 8 | 6 |
+
+In light sleep, the ESP32 PWM can only operate in low speed mode, so only 4 timers and 8 channels are available.
+
+A maximum number of PWM channels (Pins) are available on the ESP32 - 16 channels, but only 8 different PWM frequencies are available, the remaining 8 channels must have the same frequency. On the other hand, 16 independent PWM duty cycles are possible at the same frequency.
+
+See more examples in the `esp32_pwm` tutorial.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > PWM (pulse width modulation))
+[Quick reference for the ESP32 > PWM (pulse width modulation)]
+384, invert=1)  # The output is at a low level 25% of the time.
+
+    pwm4 = PWM(Pin(4), lightsleep=True)           # Allow PWM during light sleep mode
+
+    lightsleep(10*1000) # pwm0, pwm2 goes off, pwm4 stays on during 10s light sleep
+                        # pwm0, pwm2, pwm4 on after 10s light sleep
+
+ESP chips have different hardware peripherals:
+
+| Hardware specification | ESP32 | ESP32-S2, ESP32-S3, ESP32-P4 | ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-H2 |
+|---|---|---|---|
+| Number of groups (speed modes) | 2 | 1 | 1 |
+| Number of timers per group | 4 | 4 | 4 |
+| Number of channels per group | 8 | 8 | 6 |
+| Different PWM frequencies = (groups * timers) | 8 | 4 | 4 |
+| Total PWM channels (Pins, duties) = (groups * channels) | 16 | 8 | 6 |
+
+In light sleep, the ESP32 PWM can only operate in low speed mode, so only 4 timers and 8 channels are available.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,6,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Hardware SPI bus)
+[Quick reference for the ESP32 > Hardware SPI bus]
+There are two hardware SPI channels that allow faster transmission rates (up to 80Mhz). These may be used on any IO pins that support the required direction and are otherwise unused (see `Pins_and_GPIO`) but if they are not configured to their default pins then they need to pass through an extra layer of GPIO multiplexing, which can impact their reliability at high speeds. Hardware SPI channels are limited to 40MHz when used on pins other than the default ones listed below.
+
+| \\   | HSPI (id=1) | VSPI (id=2) |
+|------|-------------|-------------|
+| sck  | 14          | 18          |
+| mosi | 13          | 23          |
+| miso | 12          | 19          |
+
+Hardware SPI is accessed via the `machine.SPI <machine.SPI>` class and has the same methods as software SPI above:
+
+    from machine import Pin, SPI
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Hardware SPI bus)
+[Quick reference for the ESP32 > Hardware SPI bus]
+Hardware SPI is accessed via the `machine.SPI <machine.SPI>` class and has the same methods as software SPI above:
+
+    from machine import Pin, SPI
+
+    hspi = SPI(1, 10000000)
+    hspi = SPI(1, 10000000, sck=Pin(14), mosi=Pin(13), miso=Pin(12))
+    vspi = SPI(2, baudrate=80000000, polarity=0, phase=0, bits=8, firstbit=0, sck=Pin(18), mosi=Pin(23), miso=Pin(19))
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Networking > LAN > SPI Ethernet Interface)
+[Quick reference for the ESP32 > Networking > LAN > SPI Ethernet Interface]
+e the interface
+    lan.ipconfig('addr4')                        # get the interface's IPv4 addresses
+
+Required keyword arguments for the constructor:
+
+- `spi` - Should be a `machine.SPI` object configured for this connection. Note that any clock speed configured on the SPI object is ignored, the SPI Ethernet clock speed is configured at compile time.
+- `cs` - `machine.Pin` object (or integer) specifying the CS pin connected to the interface.
+- `int` - `machine.Pin` object (or integer) specifying the INT pin connected to the interface.
+- `phy_type` - Select the SPI Ethernet interface type. Supported devices are `PHY_KSZ8851SNL`, `PHY_DM9051`, `PHY_W5500`. These values are all constants defined in the `network` module.
+- `phy_addr` - The address number of the PHY device. Must be an integer in the range 0x00 to 0x1f, inclusive. This is usually `0` for SPI Ethernet devices.
+
+All of the above keyword arguments must be present to configure the interface.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > PWM (pulse width modulation))
+[Quick reference for the ESP32 > PWM (pulse width modulation)]
+PWM can be enabled on all output-enabled pins. The base frequency can range from 1Hz to 40MHz but there is a tradeoff; as the base frequency *increases* the duty resolution *decreases*. See [LED Control](https://docs.espressif.com/projects/esp-idf/en/latest/api-reference/peripherals/ledc.html) for more details.
+
+Use the `machine.PWM <machine.PWM>` class:
+
+    from machine import Pin, PWM, lightsleep
+
+    pwm0 = PWM(Pin(0), freq=5000, duty_u16=32768) # create PWM object from a pin
+    freq = pwm0.freq()         # get current frequency
+    pwm0.freq(1000)            # set PWM frequency from 1Hz to 40MHz
+
+    duty = pwm0.duty()         # get current duty cycle, range 0-1023 (default 512, 50%)
+    pwm0.duty(256)             # set duty cycle from 0 to 1023 as a ratio duty/1023, (now 25%)
+
+    duty_u16 = pwm0.duty_u16() # get current duty cycle, range 0-65535
+    pwm0.duty_u16(65536*3//4)  # set duty cycle from 0 to 65535 as a ratio duty_u16/65535, (now 75%)",retrieve,2,"['What is the maximum SPI clock frequency on the Raspberry Pi Pico (RP2040)?', 'maximum SPI clock frequency for machine.SPI on ESP32', 'maximum SPI clock frequency for machine.SPI on ESP32 hardware specifications']","['ROUTE -> retrieve (Technical question about SPI clock frequency)', ""RETRIEVE 'What is the maximum SPI clock frequency on the Raspberry Pi Pico (RP2040)?' -> esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:SPI Ethernet Interface, esp32_quickref.md:PWM (pulse width modulation), esp32_quickref.md:PWM (pulse width modulation)"", 'GRADE -> 0/4 relevant []', ""REWRITE #1 -> 'maximum SPI clock frequency for machine.SPI on ESP32'"", ""RETRIEVE 'maximum SPI clock frequency for machine.SPI on ESP32' -> esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:SPI Ethernet Interface, esp32_quickref.md:PWM (pulse width modulation)"", 'GRADE -> 0/4 relevant []', ""REWRITE #2 -> 'maximum SPI clock frequency for machine.SPI on ESP32 hardware specifications'"", ""RETRIEVE 'maximum SPI clock frequency for machine.SPI on ESP32 hardware specifications' -> esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:Hardware SPI bus, esp32_quickref.md:SPI Ethernet Interface, esp32_quickref.md:PWM (pulse width modulation)"", 'GRADE -> 0/4 relevant []', 'REFUSE after 2 rewrite(s)']",,True,refused,,True,refused
+U3,unanswerable,What esptool command do I use to erase the flash and write the MicroPython firmware to an ESP32?,[],Not covered (the quick reference only points to a tutorial).,"['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,1,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+    esp32.raw_temperature() # read the internal temperature of the MCU, in Fahrenheit
+    esp32.ULP()             # access to the Ultra-Low-Power Co-processor, not on ESP32C3/C6
+
+Note that the temperature sensor in the ESP32 will typically read higher than ambient due to the IC getting warm while it runs. This effect can be minimised by reading the temperature sensor immediately after waking up from sleep.
+
+ESP32C3, ESP32C6, ESP32S2, and ESP32S3 also have an internal temperature sensor available. It is implemented a bit differently to the ESP32 and returns the temperature in Celsius:
+
+    esp32.mcu_temperature() # read the internal temperature of the MCU, in Celsius
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32)
+[Quick reference for the ESP32]
+The Espressif ESP32 Development Board (image attribution: Adafruit).
+
+Below is a quick reference for ESP32-based boards. If it is your first time working with this board it may be useful to get an overview of the microcontroller:
+
+Note that there are several varieties of ESP32 -- ESP32, ESP32C3, ESP32C6, ESP32S2, ESP32S3 --supported by MicroPython, with some differences in functionality between them.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > Memory Management)
+[Quick reference for the ESP32 > Memory Management]
+The ESP32 port has to balance available RAM between the ESP-IDF heap (managed by the RTOS running under MicroPython) and the `MicroPython heap <heap>` (managed by MicroPython). MicroPython dynamically allocate blocks from the ESP-IDF heap to add to the MicroPython heap as needed. MicroPython attempts to double the MicroPython heap size each time it grows, although if this is not possible then it will add a smaller block of memory.
+
+This means that under memory pressure (i.e. when free memory is low), the amount of memory available for ESP-IDF may be rapidly exhausted leading to errors being returned from socket APIs, TLS sessions, etc.
+
+The function `esp32.idf_heap_info()` can be used for detailed tracking of ESP-IDF heap memory.
+
+**Note:** On the original ESP32 (only), it's possible to call `esp32.bt_controller_mem_release()` and reclaim around 40KB of memory if Bluetooth will not be used.","['esp32_quickref.md', 'esp32_quickref.md', 'esp32_quickref.md']",I could not find the answer to this in the provided documents.,True,6,"[1] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+    esp32.raw_temperature() # read the internal temperature of the MCU, in Fahrenheit
+    esp32.ULP()             # access to the Ultra-Low-Power Co-processor, not on ESP32C3/C6
+
+Note that the temperature sensor in the ESP32 will typically read higher than ambient due to the IC getting warm while it runs. This effect can be minimised by reading the temperature sensor immediately after waking up from sleep.
+
+ESP32C3, ESP32C6, ESP32S2, and ESP32S3 also have an internal temperature sensor available. It is implemented a bit differently to the ESP32 and returns the temperature in Celsius:
+
+    esp32.mcu_temperature() # read the internal temperature of the MCU, in Celsius
+
+[2] (source: esp32_quickref.md | Quick reference for the ESP32 > Installing MicroPython | General board control)
+[Quick reference for the ESP32 > Installing MicroPython | General board control]
+See the corresponding section of tutorial: `esp32_intro`. It also includes a troubleshooting subsection.
+
+General board control:
+The MicroPython REPL is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
+
+The `machine` module:
+
+    import machine
+
+    machine.freq()          # get the current frequency of the CPU
+    machine.freq(240000000) # set the CPU frequency to 240 MHz
+
+The `esp` module:
+
+    import esp
+
+    esp.osdebug(None)       # turn off vendor O/S debugging messages
+    esp.osdebug(0)          # redirect vendor O/S debugging messages to UART(0)
+
+    # low level methods to interact with flash storage
+    esp.flash_size()
+    esp.flash_user_start()
+    esp.flash_erase(sector_no)
+    esp.flash_write(byte_offset, buffer)
+    esp.flash_read(byte_offset, buffer)
+
+The `esp32` module:
+
+    import esp32
+
+[3] (source: esp32_quickref.md | Quick reference for the ESP32 > Memory Management)
+[Quick reference for the ESP32 > Memory Management]
+The ESP32 port has to balance available RAM between the ESP-IDF heap (managed by the RTOS running under MicroPython) and the `MicroPython heap <heap>` (managed by MicroPython). MicroPython dynamically allocate blocks from the ESP-IDF heap to add to the MicroPython heap as needed. MicroPython attempts to double the MicroPython heap size each time it grows, although if this is not possible then it will add a smaller block of memory.
+
+This means that under memory pressure (i.e. when free memory is low), the amount of memory available for ESP-IDF may be rapidly exhausted leading to errors being returned from socket APIs, TLS sessions, etc.
+
+The function `esp32.idf_heap_info()` can be used for detailed tracking of ESP-IDF heap memory.
+
+**Note:** On the original ESP32 (only), it's possible to call `esp32.bt_controller_mem_release()` and reclaim around 40KB of memory if Bluetooth will not be used.
+
+[4] (source: esp32_quickref.md | Quick reference for the ESP32 > WebREPL (web browser interactive prompt))
+[Quick reference for the ESP32 > WebREPL (web browser interactive prompt)]
+aces, which can be STA or AP. This allows you to connect to the ESP32 via a router (the STA interface) or directly when connected to its access point.
+
+In addition to terminal/command prompt access, WebREPL also has provision for file transfer (both upload and download). The web client has buttons for the corresponding functions, or you can use the command-line client `webrepl_cli.py` from the repository above.
+
+See the MicroPython forum for other community-supported alternatives to transfer files to an ESP32 board.",retrieve,2,"['What esptool command do I use to erase the flash and write the MicroPython firmware to an ESP32?', 'esptool erase_flash write_flash MicroPython firmware ESP32', 'esptool command to erase flash and write MicroPython firmware to ESP32']","['ROUTE -> retrieve (technical question about esptool commands)', ""RETRIEVE 'What esptool command do I use to erase the flash and write the MicroPython firmware to an ESP32?' -> esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:WebREPL (web browser interacti, esp32_quickref.md:Memory Management"", 'GRADE -> 0/4 relevant []', ""REWRITE #1 -> 'esptool erase_flash write_flash MicroPython firmware ESP32'"", ""RETRIEVE 'esptool erase_flash write_flash MicroPython firmware ESP32' -> esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Memory Management, esp32_quickref.md:Quick reference for the ESP32"", 'GRADE -> 0/4 relevant []', ""REWRITE #2 -> 'esptool command to erase flash and write MicroPython firmware to ESP32'"", ""RETRIEVE 'esptool command to erase flash and write MicroPython firmware to ESP32' -> esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Installing MicroPython | Gener, esp32_quickref.md:Memory Management, esp32_quickref.md:WebREPL (web browser interacti"", 'GRADE -> 0/4 relevant []', 'REFUSE after 2 rewrite(s)']",,True,refused,,True,refused
